@@ -1,4 +1,4 @@
-﻿namespace PSM;
+﻿namespace Homework1;
 
 class Program
 {
