@@ -3,10 +3,8 @@ using System.Text;
 namespace Homework1;
 
 /// <summary>
-/// Źródło doedukowania, z jakiegoś powodu nie https,
+/// Source of additional knowledge, for some reason it is not https,
 /// http://www.algorytm.org/liczby-pseudolosowe/generator-lcg-liniowy-generator-kongruentny.html
-///
-/// A no i założyłem, że zakres zawiera wartości brzegowe.
 /// </summary>
 public static class NumberGenerator
 {
