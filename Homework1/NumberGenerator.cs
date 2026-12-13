@@ -6,73 +6,85 @@ namespace Homework1;
 /// Source of additional knowledge, for some reason it is not https,
 /// http://www.algorytm.org/liczby-pseudolosowe/generator-lcg-liniowy-generator-kongruentny.html
 /// </summary>
-public static class NumberGenerator
+public class NumberGenerator
 {
-    private const int BEGIN_RANGE = 1;
-    private const int END_RANGE = 49;
-    private const int NUMBERS_TO_GENERATE = 7;
+    private readonly int _beginRange = 1;
+    private readonly int _endRange = 49;
+    private readonly int _a = 421;
+    private readonly int _b = 1;
+    private readonly int _m = (int)Math.Pow(2, 16);
+    private int _seedLinear = DateTime.Now.Second + 1;
+    private int _seedAffine = DateTime.Now.Second + 1;
 
-    public static void Generate()
+    public NumberGenerator()
     {
-        const int a = 421;
-        const int b = 1;
-        int m = (int) Math.Pow(2, 16);
-        int seed = DateTime.Now.Second + 1;
-        
-        if (NUMBERS_TO_GENERATE <= 0 || b >= m || a >= m) return;
-        GenerateLinear(a, m, seed);
-        Console.WriteLine();
-        GenerateAffine(a, b, m, seed);
     }
 
-    private static void GenerateLinear(int a, int m, int seed)
+    public NumberGenerator(int a, int b, int m, int beginRange, int endRange)
+    {
+        _beginRange = beginRange;
+        _endRange = endRange;
+        _a = a;
+        _b = b;
+        _m = m;
+        if (_b >= _m || _a >= _m)
+        {
+            throw new Exception("b and a param should be smaller than m value!");
+        }
+    }
+
+    public void GenerateMultipleAndPrint(int amount)
+    {
+        if (amount <= 0) return;
+        GenerateMultipleLinearAndPrint(amount);
+        Console.WriteLine();
+        GenerateMultipleAffineAndPrint(amount);
+    }
+
+    private void GenerateMultipleLinearAndPrint(int amount)
     {
         Console.WriteLine("Linear number generation");
 
-        var generatedNumbers = new int[NUMBERS_TO_GENERATE + 1];
-        generatedNumbers[0] = seed;
-        for (int i = 0; i < NUMBERS_TO_GENERATE; i++)
-        {
-            generatedNumbers[i + 1] = a * generatedNumbers[i] % m;
-        }
-
-        var slice = new ReadOnlySpan<int>(generatedNumbers, 1, NUMBERS_TO_GENERATE);
         var answerBuilder = new StringBuilder();
         answerBuilder.Append("Generated values: ");
-        foreach (var val in slice)
+        for (int i = 0; i < amount; i++)
         {
-            answerBuilder.Append(ValueToRange(val));
+            answerBuilder.Append(GenerateLinear());
             answerBuilder.Append(", ");
         }
 
         Console.WriteLine(answerBuilder.ToString());
     }
 
-    private static void GenerateAffine(int a, int b, int m, int seed)
+    private void GenerateMultipleAffineAndPrint(int amount)
     {
         Console.WriteLine("Affine number generation");
 
-        var generatedNumbers = new int[NUMBERS_TO_GENERATE + 1];
-        generatedNumbers[0] = seed;
-        for (int i = 0; i < NUMBERS_TO_GENERATE; i++)
-        {
-            generatedNumbers[i + 1] = (a * generatedNumbers[i] + b) % m;
-        }
-
-        var slice = new ReadOnlySpan<int>(generatedNumbers, 1, NUMBERS_TO_GENERATE);
         var answerBuilder = new StringBuilder();
         answerBuilder.Append("Generated values: ");
-        foreach (var val in slice)
+        for (int i = 0; i < amount; i++)
         {
-            answerBuilder.Append(ValueToRange(val));
+            answerBuilder.Append(GenerateAffine());
             answerBuilder.Append(", ");
         }
 
         Console.WriteLine(answerBuilder.ToString());
     }
 
-    private static int ValueToRange(int value)
+    public int GenerateLinear()
     {
-        return value % (END_RANGE - BEGIN_RANGE + 1) + BEGIN_RANGE;
+        _seedLinear = _a * _seedLinear % _m;
+        return ValueToRange(_seedLinear);
+    }
+
+    public int GenerateAffine()
+    {
+        _seedAffine = (_a * _seedAffine + _b) % _m;
+        return ValueToRange(_seedAffine);
+    }
+
+    private int ValueToRange(int value)
+    {
+        return value % (_endRange - _beginRange + 1) + _beginRange;
     }
 }
