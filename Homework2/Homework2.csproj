@@ -10,9 +10,4 @@
     <ItemGroup>
       <PackageReference Include="ScottPlot" Version="5.1.59" />
     </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="rsc\" />
-    </ItemGroup>
-
 </Project>

@@ -1,0 +1,15 @@
+Wnioski:
+Na wykresach bez oporu powietrza, nie widać metody mid-point, a to dlatego że pokrywa się ona z metodą analityczną. Co świadczy o jej wyższej dokładności od metody Eulera, wiąże się ona jednak z większymi kosztami obliczeniowymi.
+
+Im większe kroki czasowe np. t = 0.1, to metoda Eulera bardziej odbiega od rzeczywistego wykresu
+Dla mniejszych kroków, np. t = 0.01, metoda Eulera robi się dokładniejsza.
+
+Zakładałem naiwnie, że dla mniejszej masy obiekt poleci dalej, ale w sumie ma to sens, że jak już założymy że nadamy piłce o masie słońca początkową prędkość, to wytracenie tejże prędkości nie będzie prostym zadaniem.
+( w ogóle to wtedy piłka będzie czarną dziurą chyba )
+
+Opór powietrza oczywiście powoduje, że obiekt zaleci niżej i bliżej.
+
+Wykorzystane parametry są na załączonych grafikach, tam gdzie nie ma koloru wykresu MidPoint, to znaczy że się on pokrył z analitycznym rozwiązaniem.
+
+Pozdrawiam,
+I życzę wesołych świąt

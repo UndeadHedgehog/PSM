@@ -1,0 +1,13 @@
+Instrukcja obsługi:
+Potrzebne jest SDK 10.0, oraz pobranie przez NuGet ScottPlot, co liczę że stanie się samo na podstawie pliku projektu.
+
+
+W metodzie main można zmieniać wartości początkowe.
+Jeżeli nie chce się funkcji analitycznej, to należy zakomentować:
+"DrawIntoPlot(myPlot, analyticalPoints, new Color(System.Drawing.Color.Green), "Analytical",
+            analyticalFlightData, deltaTime, 0.0f, throwableMass);"
+
+Wykresy po uruchomieniu:
+	Trzeba wejść w katalogu projektu,
+	po uruchomieniu w katalogu poniżej będą pojawiały się wykresy, o nadanej im w kodzie nazwie:
+	bin\Debug\net10.0\
